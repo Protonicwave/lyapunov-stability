@@ -26,3 +26,9 @@ To check the environment against TRL with one training step on the CPU:
 uv sync --extra train --extra cpu
 uv run python scripts/cpu_smoke_train.py
 ```
+
+To check that recorded traces reproduce exactly:
+
+```sh
+uv run python scripts/replay.py runs/cpu_smoke.jsonl
+```
