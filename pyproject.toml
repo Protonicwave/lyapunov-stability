@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "Physics-checked tasks, fault injection and RL training for small tool-using models"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = ["pydantic>=2.14,<3"]
+dependencies = [
+    "numpy>=2.5,<3",
+    "pydantic>=2.14,<3",
+    "scipy>=1.18,<2",
+]
 
 [project.optional-dependencies]
 train = ["trl==1.20.0", "datasets>=5.2,<6"]
@@ -13,6 +17,7 @@ cpu = ["torch==2.16.0"]
 [dependency-groups]
 dev = [
     "coverage>=7.18",
+    "hypothesis>=6",
     "pyright>=1.1.414",
     "pytest>=9.2",
     "ruff>=0.17.7",
