@@ -1,0 +1,46 @@
+[project]
+name = "lyapunov"
+version = "0.1.0"
+description = "Physics-checked tasks, fault injection and RL training for small tool-using models"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.14,<3"]
+
+[project.optional-dependencies]
+train = ["trl==1.20.0", "datasets>=5.2,<6"]
+cpu = ["torch==2.16.0"]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18",
+    "pyright>=1.1.414",
+    "pytest>=9.2",
+    "ruff>=0.17.7",
+    "transformers>=5.27,<6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", extra = "cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
