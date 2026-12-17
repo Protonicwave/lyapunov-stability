@@ -10,7 +10,7 @@ It has three stages, each releasable on its own:
 2. Record, replay and fault injection for the tools a model uses on those tasks.
 3. Reinforcement learning (GRPO, through TRL) with faults injected during training.
 
-Work is at M0: the shared format, the Docker sandbox, a toy task and the TRL adapter.
+Work is at M1: the ten stage 1 tasks, in three tiers, in `src/lyapunov/tasks/`.
 
 ## Setup
 

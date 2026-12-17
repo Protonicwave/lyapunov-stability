@@ -33,6 +33,7 @@ class Trace(BaseModel):
     steps: list[Step] = []
     reward: float | None = None
     check_detail: str | None = None
+    check_diagnostics: str | None = None
 
 
 def append_traces(path: Path, traces: list[Trace]) -> None:
