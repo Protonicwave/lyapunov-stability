@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Build sandbox image
+        run: docker build -t lyapunov-sandbox:0.1 sandbox/
+      - name: Install
+        run: uv sync --locked
+      - name: Lint, type-check, test and measure coverage
+        run: >-
+          uv run ruff format --check src tests scripts &&
+          uv run ruff check src tests scripts &&
+          uv run pyright &&
+          uv run coverage run --branch --source=lyapunov -m pytest &&
+          uv run coverage report --show-missing --fail-under=100
