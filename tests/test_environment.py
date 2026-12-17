@@ -94,3 +94,9 @@ def test_only_the_first_submission_is_scored(environment: Environment) -> None:
     assert environment.trace is not None
     assert environment.trace.check_detail == "5/5 hidden cases passed"
     assert [step.call.name for step in environment.trace.steps] == ["submit", "submit"]
+
+
+def test_submission_records_the_unscored_diagnostics(environment: Environment) -> None:
+    environment.submit(CORRECT)
+    assert environment.trace is not None
+    assert environment.trace.check_diagnostics == "length unit change 2/2; time unit change 2/2"

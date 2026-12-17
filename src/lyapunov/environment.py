@@ -81,6 +81,7 @@ class Environment:
         else:
             check = task.check(code, sandbox)
             trace.reward, trace.check_detail = check.score, check.detail
+            trace.check_diagnostics = check.diagnostics
             output = "Submission recorded."
         trace.steps.append(
             Step(call=ToolCall(name="submit", arguments={"code": code}), output=output)
