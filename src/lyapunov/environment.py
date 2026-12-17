@@ -14,6 +14,7 @@ from lyapunov.schema import Step, ToolCall, Trace
 from lyapunov.tasks import TASKS, Task
 
 MAX_STREAM_CHARS = 4000
+TOOL_NAMES = ("run_python", "submit")  # the public methods TRL exposes as tools
 
 
 def dataset_rows(task_id: str, seeds: range) -> list[dict[str, Any]]:
