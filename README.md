@@ -10,7 +10,7 @@ It has three stages, each releasable on its own:
 2. Record, replay and fault injection for the tools a model uses on those tasks.
 3. Reinforcement learning (GRPO, through TRL) with faults injected during training.
 
-Work is at M1: the ten stage 1 tasks, in three tiers, in `src/lyapunov/tasks/`.
+Work is at M2: the ten stage 1 tasks, in three tiers, and replay of recorded traces.
 
 ## Setup
 
@@ -27,4 +27,10 @@ To check the environment against TRL with one training step on the CPU:
 ```sh
 uv sync --extra train --extra cpu
 uv run python scripts/cpu_smoke_train.py
+```
+
+To check that recorded traces reproduce exactly:
+
+```sh
+uv run python scripts/replay.py runs/cpu_smoke.jsonl
 ```
